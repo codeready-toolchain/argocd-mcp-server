@@ -1,6 +1,6 @@
 module github.com/codeready-toolchain/argocd-mcp-server
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/argoproj/argo-cd/gitops-engine/v3 v3.6.2
