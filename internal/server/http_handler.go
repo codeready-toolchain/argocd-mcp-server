@@ -39,7 +39,7 @@ func NewHTTPHandler(srv *mcp.Server, stateless bool) http.Handler {
 	// HealthCheck endpoint
 	mux.HandleFunc("/health", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]string{ //nolint:errchkjson // map[string]string cannot fail to encode, and nothing can be done mid-write anyway
+		_ = json.NewEncoder(w).Encode(map[string]string{ // map[string]string cannot fail to encode, and nothing can be done mid-write anyway
 			"status": "healthy",
 			"time":   time.Now().Format(time.RFC3339),
 		})
