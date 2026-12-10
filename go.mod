@@ -5,12 +5,14 @@ go 1.27.5
 require (
 	github.com/argoproj/argo-cd/gitops-engine/v3 v3.6.2
 	github.com/argoproj/argo-cd/v3 v3.6.2
-	github.com/codeready-toolchain/mcp-common v0.0.0-20260811143708-491c72342347
+	github.com/codeready-toolchain/mcp-common v0.0.0-20261209212307-1d303fe20bc5
 	github.com/codeready-toolchain/toolchain-e2e v0.0.0-20260810192443-483f4125c7fe
 	github.com/google/jsonschema-go v0.4.3
 	github.com/h2non/gock v1.2.0
 	github.com/modelcontextprotocol/go-sdk v1.7.0
 	github.com/prometheus/client_golang v1.24.1
+	github.com/prometheus/client_model v0.6.3
+	github.com/prometheus/common v0.70.1
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
 	github.com/stretchr/testify v1.12.1
@@ -110,8 +112,6 @@ require (
 	github.com/pjbgf/sha1cd v0.6.0 // indirect
 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
-	github.com/prometheus/client_model v0.6.3 // indirect
-	github.com/prometheus/common v0.70.1 // indirect
 	github.com/prometheus/procfs v0.21.1 // indirect
 	github.com/redis/go-redis/v9 v9.22.0 // indirect
 	github.com/robfig/cron/v3 v3.0.2-0.20210106135023-bc59245fe10e // indirect
