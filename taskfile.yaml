@@ -10,7 +10,7 @@ tasks:
   # Linting
   lint:
     cmds:
-      - curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $GOPATH/bin
+      - curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $GOPATH/bin v2.15.0
       - $GOPATH/bin/golangci-lint run -v -c .golangci.yml ./...
   
   # Vulnerability Scanning

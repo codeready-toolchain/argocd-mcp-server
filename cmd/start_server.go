@@ -1,7 +1,6 @@
 package cmd
 
 import (
-	"encoding/json"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -10,8 +9,6 @@ import (
 
 	"github.com/codeready-toolchain/argocd-mcp-server/internal/argocd"
 	"github.com/codeready-toolchain/argocd-mcp-server/internal/server"
-	"github.com/modelcontextprotocol/go-sdk/mcp"
-	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/spf13/cobra"
 )
 
@@ -62,38 +59,11 @@ var startServerCmd = &cobra.Command{
 		}
 		cl := argocd.NewClient(argocdURL, argocdToken, argocdInsecure)
 		srv := server.New(logger, cl, stateless)
-
-		mux := http.NewServeMux()
-
-		// MCP endpoint
-		// Stateless mode configuration from server settings.
-		// When Stateless is true, the server will not send notifications to clients
-		// (e.g., tools/list_changed, prompts/list_changed). This disables dynamic
-		// tool and prompt updates but is useful for container deployments, load
-		// balancing, and serverless environments where maintaining client state
-		// is not desired or possible.
-		mux.Handle("/mcp", mcp.NewStreamableHTTPHandler(func(*http.Request) *mcp.Server {
-			return srv
-		}, &mcp.StreamableHTTPOptions{
-			Stateless:                  stateless,
-			DisableLocalhostProtection: true,
-		}))
-
-		// Metrics endpoint
-		mux.Handle("/metrics", promhttp.Handler())
-
-		// HealthCheck endpoint
-		mux.HandleFunc("/health", func(w http.ResponseWriter, _ *http.Request) {
-			w.Header().Set("Content-Type", "application/json")
-			json.NewEncoder(w).Encode(map[string]string{ //nolint:errcheck
-				"status": "healthy",
-				"time":   time.Now().Format(time.RFC3339),
-			})
-		})
+		handler := server.NewHTTPHandler(srv, stateless)
 
 		server := &http.Server{
 			Addr:         listen,
-			Handler:      mux,
+			Handler:      handler,
 			ReadTimeout:  15 * time.Second,
 			WriteTimeout: 15 * time.Second,
 			IdleTimeout:  60 * time.Second,
